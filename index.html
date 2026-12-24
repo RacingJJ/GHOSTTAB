@@ -1,60 +1,63 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#090d18">
-  <meta name="description" content="GHOSTTAB — a clean, private-feeling web launchpad for iPhone.">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="GHOSTTAB">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <title>GHOSTTAB</title>
-  <style>
-    :root{color-scheme:dark;--bg:#090d18;--panel:#111827;--panel2:#151f31;--line:#263249;--text:#f3f6ff;--muted:#91a0b8;--blue:#6d9cff;--cyan:#74e0e5}
-    *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 50% -15%,#1b3157 0,transparent 52%),var(--bg)}
-    button,input{font:inherit}button{color:inherit}.wrap{max-width:720px;margin:0 auto;padding:22px 0 36px}.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center;font-weight:850;letter-spacing:.14em;font-size:15px}.ghost{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#6d9cff,#74e0e5);display:grid;place-items:center;color:#07101e;font-size:19px}.status{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:7px 10px;border-radius:99px}
-    .hero{text-align:center;padding:62px 0 28px}.hero h1{font-size:clamp(38px,10vw,58px);letter-spacing:-.065em;margin:0;font-weight:850}.hero p{color:var(--muted);margin:10px 0 0;font-size:14px}
-    .search{display:flex;gap:9px;padding:8px;background:#121b2b;border:1px solid #34445f;border-radius:18px;box-shadow:0 14px 45px #0005}.search input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--text);padding:10px 8px;font-size:16px}.search input::placeholder{color:#7888a2}.go{border:0;border-radius:12px;padding:0 18px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#07101e;font-weight:800}
-    .engines{display:flex;justify-content:center;gap:8px;margin:13px 0 30px}.engine{border:1px solid var(--line);background:#101827;color:var(--muted);border-radius:99px;padding:7px 12px;font-size:12px}.engine.active{border-color:#729eff;color:#dce8ff;background:#1a2b48}
-    .section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 12px}.section-head h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:#aebbd0;margin:0}.subtle{color:var(--muted);font-size:12px}
-    .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tile{min-height:91px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,#17243a,#101827);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-decoration:none;color:var(--text);font-size:12px}.tile .ico{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:#263a59;color:#bcd3ff;font-size:17px;font-weight:800}.tile:active,.action:active{transform:scale(.98)}
-    .panel{border:1px solid var(--line);border-radius:16px;background:#101827;padding:14px;margin-top:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.action{border:1px solid var(--line);background:#172238;border-radius:11px;padding:10px 12px;font-size:12px}.note{font-size:12px;color:var(--muted);line-height:1.55;margin:12px 2px 0}.footer{text-align:center;color:#697992;font-size:11px;padding:30px 0 10px}
-    @media(max-width:390px){.tiles{grid-template-columns:repeat(2,1fr)}.hero{padding-top:48px}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="GHOSTTAB">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><title>GHOSTTAB</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111827;--line:#293750;--text:#f3f6ff;--muted:#91a0b8;--blue:#78a5ff;--cyan:#74e0e5}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}button,input{font:inherit}button{color:inherit;cursor:pointer}.app{height:100%;display:flex;flex-direction:column;max-width:1000px;margin:auto}.top{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #1d293d}.brand{font-weight:900;letter-spacing:.15em;font-size:14px;display:flex;align-items:center;gap:9px}.mark{width:27px;height:27px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#07101e}.version{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.browserbar{display:flex;gap:7px;padding:10px 12px;background:#0d1422;border-bottom:1px solid #1d293d;align-items:center;flex:none}.navbtn{width:36px;height:38px;border:1px solid var(--line);background:#151f30;border-radius:11px;font-size:17px;flex:none}.navbtn:disabled{opacity:.35}.address{height:40px;min-width:0;flex:1;border:1px solid #354661;border-radius:12px;background:#151f30;color:var(--text);padding:0 12px;outline:none;font-size:15px}.address:focus{border-color:var(--blue)}.go{height:38px;padding:0 14px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#07101e;font-weight:850;flex:none}.tabs{display:flex;gap:6px;padding:7px 12px;background:#0b111d;border-bottom:1px solid #1d293d;overflow-x:auto;flex:none}.tab{border:1px solid var(--line);background:#121b2a;border-radius:9px;padding:7px 11px;white-space:nowrap;font-size:12px}.tab.active{background:#203452;border-color:#5279b4}.tab.add{color:var(--cyan);font-size:16px;padding:3px 13px}
+.viewport{position:relative;flex:1;min-height:0;background:#fff}.viewport iframe{display:none;width:100%;height:100%;border:0;background:#fff}.viewport.browsing iframe{display:block}.home{height:100%;overflow:auto;background:radial-gradient(ellipse at 50% -10%,#1d3459,transparent 55%),var(--bg);padding:clamp(25px,7vh,65px) 20px 35px;text-align:center}.home h1{font-size:clamp(39px,11vw,60px);letter-spacing:-.07em;line-height:.98;margin:0;font-weight:900}.home p{color:var(--muted);font-size:14px;margin:13px 0 24px}.homeSearch{display:flex;gap:8px;max-width:620px;margin:0 auto 13px}.homeSearch input{min-width:0;flex:1;background:#151f30;border:1px solid #354661;border-radius:12px;padding:12px;color:white;font-size:16px}.engines{display:flex;justify-content:center;gap:7px;margin:12px 0 30px}.engine{background:#121b2a;border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:var(--muted);font-size:12px}.engine.active{color:#e4edff;border-color:var(--blue)}.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:620px;margin:auto}.site{min-height:82px;border:1px solid var(--line);border-radius:15px;background:#131e30;color:var(--text);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12px}.site b{font-size:20px;color:#a9c8ff}.hint{max-width:620px;margin:20px auto 0;padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.5;text-align:left}.bottom{display:flex;justify-content:space-around;align-items:center;height:48px;flex:none;background:#0d1422;border-top:1px solid #1d293d}.bottom button{border:0;background:none;color:#b8c6dc;font-size:12px;padding:10px}.notice{display:none;position:absolute;inset:auto 12px 12px;background:#101a2a;border:1px solid #34445f;border-radius:13px;padding:12px;color:#dbe6fa;font-size:12px;line-height:1.5;box-shadow:0 8px 30px #0008}.notice.show{display:block}.notice button{float:right;background:none;border:0;color:var(--cyan)}
+@media(min-width:700px){.browserbar{padding-left:18px;padding-right:18px}.home{padding-top:8vh}}
+</style>
 </head>
-<body>
-  <main class="wrap">
-    <header class="top"><div class="brand"><span class="ghost">◉</span> GHOSTTAB</div><span class="status">WEB LAUNCHPAD · 0.1</span></header>
-    <section class="hero"><h1>Disappear into<br>the web.</h1><p>A calmer place to start browsing.</p></section>
-    <form class="search" id="searchForm"><input id="query" type="text" autocomplete="off" autocapitalize="none" placeholder="Search or enter a website" aria-label="Search or enter a website"><button class="go" type="submit">GO ↗</button></form>
-    <div class="engines" aria-label="Search engine"><button class="engine active" data-engine="https://www.google.com/search?q=">Google</button><button class="engine" data-engine="https://duckduckgo.com/?q=">DuckDuckGo</button><button class="engine" data-engine="https://www.bing.com/search?q=">Bing</button></div>
-    <div class="section-head"><h2>Quick access</h2><span class="subtle">Your web, one tap away</span></div>
-    <nav class="tiles">
-      <a class="tile" href="https://www.youtube.com/"><span class="ico">▶</span>YouTube</a>
-      <a class="tile" href="https://www.wikipedia.org/"><span class="ico">W</span>Wikipedia</a>
-      <a class="tile" href="https://www.google.com/maps"><span class="ico">⌖</span>Maps</a>
-      <a class="tile" href="https://www.reddit.com/"><span class="ico">r</span>Reddit</a>
-      <a class="tile" href="https://github.com/"><span class="ico">⌘</span>GitHub</a>
-      <a class="tile" href="https://www.twitch.tv/"><span class="ico">▣</span>Twitch</a>
-      <a class="tile" href="https://www.weather.gov/"><span class="ico">☼</span>Weather</a>
-      <a class="tile" href="https://news.google.com/"><span class="ico">▤</span>News</a>
-    </nav>
-    <section class="panel">
-      <div class="section-head" style="margin:0 0 10px"><h2>Session tools</h2><span class="subtle">On this device</span></div>
-      <div class="actions"><button class="action" id="installHelp">＋ Add to Home Screen</button><button class="action" id="clearInput">Clear search</button></div>
-      <p class="note">GHOSTTAB is an installable web launchpad. Websites open through your device's browser. It does not replace Safari or change iOS Screen Time, content restrictions, or device settings.</p>
-    </section>
-    <footer class="footer">GHOSTTAB · Browse with intention · Open source</footer>
-  </main>
-  <script>
-    let engine='https://www.google.com/search?q=';
-    document.querySelectorAll('.engine').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.engine').forEach(x=>x.classList.remove('active'));b.classList.add('active');engine=b.dataset.engine;}));
-    document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const raw=document.getElementById('query').value.trim();if(!raw)return;let target;if(/^https?:\/\//i.test(raw))target=raw;else if(/^[\w-]+(\.[\w-]+)+(\/.*)?$/.test(raw)&&!raw.includes(' '))target='https://'+raw;else target=engine+encodeURIComponent(raw);window.location.href=target;});
-    document.getElementById('clearInput').addEventListener('click',()=>{document.getElementById('query').value='';document.getElementById('query').focus();});
-    document.getElementById('installHelp').addEventListener('click',()=>alert('In Safari, tap Share, then choose “Add to Home Screen”.'));
-    if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-  </script>
-</body>
-</html>
+<body><main class="app">
+<header class="top"><div class="brand"><span class="mark">◉</span> GHOSTTAB</div><span class="version">BROWSER PREVIEW · 0.2</span></header>
+<div class="browserbar">
+<button class="navbtn" id="back" aria-label="Back">‹</button><button class="navbtn" id="forward" aria-label="Forward">›</button><button class="navbtn" id="reload" aria-label="Reload">↻</button>
+<form id="navForm" style="display:flex;gap:7px;flex:1;min-width:0"><input class="address" id="address" placeholder="Search or enter address" autocomplete="url" autocapitalize="none" aria-label="Address bar"><button class="go">GO</button></form>
+<button class="navbtn" id="homeBtn" aria-label="Home">⌂</button>
+</div>
+<div class="tabs" id="tabs"><button class="tab active" data-tab="0">New tab</button><button class="tab add" id="newTab" aria-label="New tab">+</button></div>
+<section class="viewport" id="viewport">
+<div class="home" id="home"><h1>Disappear into<br>the web.</h1><p>A cleaner way to explore.</p>
+<form class="homeSearch" id="homeForm"><input id="homeQuery" placeholder="Search or enter a website" autocapitalize="none"><button class="go">GO ↗</button></form>
+<div class="engines"><button class="engine active" data-engine="https://www.google.com/search?q=">Google</button><button class="engine" data-engine="https://duckduckgo.com/?q=">DuckDuckGo</button><button class="engine" data-engine="https://www.bing.com/search?q=">Bing</button></div>
+<nav class="quick">
+<a class="site" href="https://www.wikipedia.org/"><b>W</b>Wikipedia</a><a class="site" href="https://www.youtube.com/"><b>▶</b>YouTube</a><a class="site" href="https://github.com/"><b>⌘</b>GitHub</a><a class="site" href="https://www.reddit.com/"><b>r</b>Reddit</a>
+<a class="site" href="https://www.google.com/maps"><b>⌖</b>Maps</a><a class="site" href="https://www.twitch.tv/"><b>▣</b>Twitch</a><a class="site" href="https://news.google.com/"><b>▤</b>News</a><a class="site" href="https://www.weather.gov/"><b>☼</b>Weather</a>
+</nav>
+<div class="hint">This preview displays compatible websites inside this page. Some sites block embedding or require app-level features, so they may refuse to load. For a full iPhone browser with broad website compatibility, GHOSTTAB needs a native iOS app using Apple's WKWebView.</div></div>
+<iframe id="page" title="Web page" allow="fullscreen; clipboard-read; clipboard-write"></iframe>
+<div class="notice" id="notice"><button id="dismiss">✕</button><strong>Site couldn't be embedded?</strong><br>Some websites intentionally block being shown inside another website. That's a browser-platform restriction, not a GHOSTTAB setting.</div>
+</section>
+<footer class="bottom"><button id="bottomHome">⌂ Home</button><button id="bottomNew">＋ New tab</button><button id="openExternal">↗ Open in Safari</button></footer>
+</main>
+<script>
+const frame=document.getElementById('page'),viewport=document.getElementById('viewport'),address=document.getElementById('address'),notice=document.getElementById('notice');
+let engine='https://www.google.com/search?q=',tabs=[{url:'',title:'New tab',history:[],index:-1}],active=0;
+function current(){return tabs[active]}
+function renderTabs(){document.querySelectorAll('.tab[data-tab]').forEach(x=>x.remove());const add=document.getElementById('newTab');tabs.forEach((t,i)=>{const b=document.createElement('button');b.className='tab'+(i===active?' active':'');b.dataset.tab=i;b.textContent=t.title||'New tab';b.addEventListener('click',()=>switchTab(i));document.getElementById('tabs').insertBefore(b,add);});}
+function showHome(){viewport.classList.remove('browsing');document.getElementById('home').style.display='block';frame.src='about:blank';address.value='';current().url='';current().title='New tab';renderTabs();}
+function switchTab(i){active=i;const t=current();if(t.url){load(t.url,false)}else showHome();renderTabs();}
+function normalize(v){v=v.trim();if(!v)return '';if(/^https?:\/\//i.test(v))return v;if(/^[^\s]+\.[^\s]+$/.test(v))return 'https://'+v;return engine+encodeURIComponent(v);}
+function load(url,record=true){if(!url)return;try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw Error('Only web addresses are supported');url=u.href;}catch(e){alert('Enter a valid website address or search term.');return;}if(record){const t=current();t.history=t.history.slice(0,t.index+1);t.history.push(url);t.index=t.history.length-1;}current().url=url;current().title=new URL(url).hostname.replace(/^www\./,'');address.value=url;document.getElementById('home').style.display='none';viewport.classList.add('browsing');notice.classList.remove('show');frame.src=url;renderTabs();}
+function goHome(){showHome()}
+document.getElementById('navForm').addEventListener('submit',e=>{e.preventDefault();load(normalize(address.value));});
+document.getElementById('homeForm').addEventListener('submit',e=>{e.preventDefault();load(normalize(document.getElementById('homeQuery').value));});
+document.querySelectorAll('.engine').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.engine').forEach(x=>x.classList.remove('active'));b.classList.add('active');engine=b.dataset.engine;}));
+document.querySelectorAll('.site').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();load(a.href)}));
+document.getElementById('back').addEventListener('click',()=>{const t=current();if(t.index>0){t.index--;load(t.history[t.index],false);}});
+document.getElementById('forward').addEventListener('click',()=>{const t=current();if(t.index<t.history.length-1){t.index++;load(t.history[t.index],false);}});
+document.getElementById('reload').addEventListener('click',()=>{if(current().url)frame.src=current().url;});
+['homeBtn','bottomHome'].forEach(id=>document.getElementById(id).addEventListener('click',goHome));
+function addTab(){tabs.push({url:'',title:'New tab',history:[],index:-1});active=tabs.length-1;showHome();renderTabs();}
+['newTab','bottomNew'].forEach(id=>document.getElementById(id).addEventListener('click',addTab));
+document.getElementById('openExternal').addEventListener('click',()=>{if(current().url)window.open(current().url,'_blank','noopener');});
+document.getElementById('dismiss').addEventListener('click',()=>notice.classList.remove('show'));
+frame.addEventListener('load',()=>{if(current().url&&frame.src!=='about:blank'){document.getElementById('back').disabled=current().index<=0;document.getElementById('forward').disabled=current().index>=current().history.length-1;}});
+frame.addEventListener('error',()=>notice.classList.add('show'));
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+renderTabs();
+</script></body></html>
