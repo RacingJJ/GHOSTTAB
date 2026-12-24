@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="GHOSTTAB — a clean, private-feeling web launchpad for iPhone.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GHOSTTAB">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>GHOSTTAB</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090d18;--panel:#111827;--panel2:#151f31;--line:#263249;--text:#f3f6ff;--muted:#91a0b8;--blue:#6d9cff;--cyan:#74e0e5}
+    *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 50% -15%,#1b3157 0,transparent 52%),var(--bg)}
+    button,input{font:inherit}button{color:inherit}.wrap{max-width:720px;margin:0 auto;padding:22px 0 36px}.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center;font-weight:850;letter-spacing:.14em;font-size:15px}.ghost{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#6d9cff,#74e0e5);display:grid;place-items:center;color:#07101e;font-size:19px}.status{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:7px 10px;border-radius:99px}
+    .hero{text-align:center;padding:62px 0 28px}.hero h1{font-size:clamp(38px,10vw,58px);letter-spacing:-.065em;margin:0;font-weight:850}.hero p{color:var(--muted);margin:10px 0 0;font-size:14px}
+    .search{display:flex;gap:9px;padding:8px;background:#121b2b;border:1px solid #34445f;border-radius:18px;box-shadow:0 14px 45px #0005}.search input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--text);padding:10px 8px;font-size:16px}.search input::placeholder{color:#7888a2}.go{border:0;border-radius:12px;padding:0 18px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#07101e;font-weight:800}
+    .engines{display:flex;justify-content:center;gap:8px;margin:13px 0 30px}.engine{border:1px solid var(--line);background:#101827;color:var(--muted);border-radius:99px;padding:7px 12px;font-size:12px}.engine.active{border-color:#729eff;color:#dce8ff;background:#1a2b48}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 12px}.section-head h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:#aebbd0;margin:0}.subtle{color:var(--muted);font-size:12px}
+    .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tile{min-height:91px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,#17243a,#101827);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-decoration:none;color:var(--text);font-size:12px}.tile .ico{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:#263a59;color:#bcd3ff;font-size:17px;font-weight:800}.tile:active,.action:active{transform:scale(.98)}
+    .panel{border:1px solid var(--line);border-radius:16px;background:#101827;padding:14px;margin-top:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.action{border:1px solid var(--line);background:#172238;border-radius:11px;padding:10px 12px;font-size:12px}.note{font-size:12px;color:var(--muted);line-height:1.55;margin:12px 2px 0}.footer{text-align:center;color:#697992;font-size:11px;padding:30px 0 10px}
+    @media(max-width:390px){.tiles{grid-template-columns:repeat(2,1fr)}.hero{padding-top:48px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><div class="brand"><span class="ghost">◉</span> GHOSTTAB</div><span class="status">WEB LAUNCHPAD · 0.1</span></header>
+    <section class="hero"><h1>Disappear into<br>the web.</h1><p>A calmer place to start browsing.</p></section>
+    <form class="search" id="searchForm"><input id="query" type="text" autocomplete="off" autocapitalize="none" placeholder="Search or enter a website" aria-label="Search or enter a website"><button class="go" type="submit">GO ↗</button></form>
+    <div class="engines" aria-label="Search engine"><button class="engine active" data-engine="https://www.google.com/search?q=">Google</button><button class="engine" data-engine="https://duckduckgo.com/?q=">DuckDuckGo</button><button class="engine" data-engine="https://www.bing.com/search?q=">Bing</button></div>
+    <div class="section-head"><h2>Quick access</h2><span class="subtle">Your web, one tap away</span></div>
+    <nav class="tiles">
+      <a class="tile" href="https://www.youtube.com/"><span class="ico">▶</span>YouTube</a>
+      <a class="tile" href="https://www.wikipedia.org/"><span class="ico">W</span>Wikipedia</a>
+      <a class="tile" href="https://www.google.com/maps"><span class="ico">⌖</span>Maps</a>
+      <a class="tile" href="https://www.reddit.com/"><span class="ico">r</span>Reddit</a>
+      <a class="tile" href="https://github.com/"><span class="ico">⌘</span>GitHub</a>
+      <a class="tile" href="https://www.twitch.tv/"><span class="ico">▣</span>Twitch</a>
+      <a class="tile" href="https://www.weather.gov/"><span class="ico">☼</span>Weather</a>
+      <a class="tile" href="https://news.google.com/"><span class="ico">▤</span>News</a>
+    </nav>
+    <section class="panel">
+      <div class="section-head" style="margin:0 0 10px"><h2>Session tools</h2><span class="subtle">On this device</span></div>
+      <div class="actions"><button class="action" id="installHelp">＋ Add to Home Screen</button><button class="action" id="clearInput">Clear search</button></div>
+      <p class="note">GHOSTTAB is an installable web launchpad. Websites open through your device's browser. It does not replace Safari or change iOS Screen Time, content restrictions, or device settings.</p>
+    </section>
+    <footer class="footer">GHOSTTAB · Browse with intention · Open source</footer>
+  </main>
+  <script>
+    let engine='https://www.google.com/search?q=';
+    document.querySelectorAll('.engine').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.engine').forEach(x=>x.classList.remove('active'));b.classList.add('active');engine=b.dataset.engine;}));
+    document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const raw=document.getElementById('query').value.trim();if(!raw)return;let target;if(/^https?:\/\//i.test(raw))target=raw;else if(/^[\w-]+(\.[\w-]+)+(\/.*)?$/.test(raw)&&!raw.includes(' '))target='https://'+raw;else target=engine+encodeURIComponent(raw);window.location.href=target;});
+    document.getElementById('clearInput').addEventListener('click',()=>{document.getElementById('query').value='';document.getElementById('query').focus();});
+    document.getElementById('installHelp').addEventListener('click',()=>alert('In Safari, tap Share, then choose “Add to Home Screen”.'));
+    if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  </script>
+</body>
+</html>
